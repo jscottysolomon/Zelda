@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://okp0n1l5qjgv"]
+
+[ext_resource type="Script" uid="uid://dqmw6jiuap3vj" path="res://scripts/player.gd" id="1_0e48y"]
+[ext_resource type="Texture2D" uid="uid://doqlh632x73tu" path="res://assets/images/player/icon1.svg" id="1_wtcfe"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g4v7s"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_wtcfe")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(119, 123)
+
+[node name="Node2D" type="Node2D" unique_id=1634628628]
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1838150463]
+visible = false
+
+[node name="Player" type="CharacterBody2D" parent="." unique_id=1077020849]
+script = ExtResource("1_0e48y")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Player" unique_id=530635549]
+texture_filter = 1
+sprite_frames = SubResource("SpriteFrames_g4v7s")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Player" unique_id=1900273737]
+position = Vector2(-0.5, -0.5)
+shape = SubResource("RectangleShape2D_yf5fn")
